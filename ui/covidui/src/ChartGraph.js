@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Bar } from "react-chartjs-2";
 import { Chart, CategoryScale, LinearScale, registerables } from "chart.js";
-import App from "../src/App.css";
+
 import axios from "axios";
 const ChartGraph = () => {
   Chart.register(CategoryScale);
@@ -48,16 +48,16 @@ const ChartGraph = () => {
 
       for (let state of states) {
         const response = await axios.get(
-          `http://localhost:8090/v0.1/fetchByState/${state}`
+          `http://localhost:8090/v0.1/fetchByState/${state}`,
         );
         // console.log(response.data);
         // http://localhost:8090/v0.1/fetchByState/ny
         //https://api.covidtracking.com/v1/states/${state}/current.json
         positiveCases.push(
-          response.data.positive === null ? 0 : response.data.positive
+          response.data.positive === null ? 0 : response.data.positive,
         );
         recoveredCases.push(
-          response.data.recovered === null ? 0 : response.data.recovered
+          response.data.recovered === null ? 0 : response.data.recovered,
         );
         deathCases.push(response.data.death === null ? 0 : response.data.death);
       }
@@ -124,8 +124,7 @@ const ChartGraph = () => {
           alignItems: "center",
           height: "100vh",
           fontStyle: "bold",
-        }}
-      >
+        }}>
         <Bar data={chartData} options={options} />
       </div>
     </>

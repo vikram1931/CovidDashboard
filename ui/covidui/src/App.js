@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { Bar } from "react-chartjs-2";
 import "./App.css";
 
 import ChartGraph from "./ChartGraph";
